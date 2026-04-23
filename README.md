@@ -20,8 +20,10 @@ This Python script solves these problems by:
 ### Features
 -   Converts `.vcf` files from version 2.1 to 3.0.
 -   Decodes Quoted-Printable characters (fixes Cyrillic/UTF-8 issues).
+-   Detects common legacy encodings automatically (`utf-8`, `utf-16`, `cp1251`, `latin-1`).
 -   **Fixes "Partial Import" bug:** Ensures all contacts are imported by removing structural errors.
 -   Preserves Name (`N`), Formatted Name (`FN`), and Phone Numbers (`TEL`).
+-   Preserves Email addresses (`EMAIL`) and their type labels.
 -   Maps phone types (CELL, HOME, WORK, etc.).
 
 ### Usage
@@ -31,6 +33,11 @@ This Python script solves these problems by:
     python convert_contacts.py input_file.vcf
     ```
     *Example:* `python convert_contacts.py contacts.vcf`
+    
+    Optional custom output path:
+    ```bash
+    python convert_contacts.py input_file.vcf --output fixed_contacts.vcf
+    ```
 
 3.  **Result**: A new file named `input_file_ios.vcf` will be created.
     -   **For iPhone:** Send this file to your device (AirDrop, Email, Telegram) and tap to import.
@@ -54,8 +61,10 @@ This Python script solves these problems by:
 ### Возможности
 -   Конвертация `.vcf` из версии 2.1 в 3.0.
 -   Исправление кодировки (Quoted-Printable -> UTF-8).
+-   Автоопределение распространенных кодировок (`utf-8`, `utf-16`, `cp1251`, `latin-1`).
 -   **Исправление ошибки "Частичного импорта":** Гарантирует, что загрузятся все контакты, а не только первая половина.
 -   Сохраняет Фамилию/Имя (`N`), Полное имя (`FN`) и Телефоны (`TEL`).
+-   Сохраняет Email (`EMAIL`) и их типы.
 -   Распознает типы номеров (Мобильный, Домашний, Рабочий и др.).
 
 ### Использование
@@ -65,6 +74,11 @@ This Python script solves these problems by:
     python convert_contacts.py ваш_файл.vcf
     ```
     *Пример:* `python convert_contacts.py contacts.vcf`
+    
+    Необязательный путь к выходному файлу:
+    ```bash
+    python convert_contacts.py ваш_файл.vcf --output fixed_contacts.vcf
+    ```
 
 3.  **Результат**: Будет создан новый файл с именем `ваш_файл_ios.vcf`.
     -   **Для iPhone:** Отправьте файл себе (AirDrop, Telegram, почта) и откройте его.
